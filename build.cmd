@@ -1,0 +1,1 @@
+zig cc -std=c23 -target x86_64-windows-gnu -DWINVER=0x0A00 -Wall -Wextra -Os -s -Wl,--subsystem,windows Mixtrack.c -o MixtrackTempoFix.exe -lwinmm -luser32 -lgdi32 -lshell32 -lcomdlg32 -lole32 -ladvapi32

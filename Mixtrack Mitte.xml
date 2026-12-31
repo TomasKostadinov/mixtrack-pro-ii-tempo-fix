@@ -1,0 +1,11 @@
+<midi app="5.0.0.1278">
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="13">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="117">
+        <userio event="click">
+            <pitch_slider deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </pitch_slider>
+        </userio>
+    </control>
+</midi>
