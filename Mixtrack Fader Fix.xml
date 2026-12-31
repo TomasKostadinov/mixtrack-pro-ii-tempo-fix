@@ -1,0 +1,47 @@
+<midi app="5.0.0.1278">
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="13">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="117">
+        <userio event="click">
+            <pitch_slider deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </pitch_slider>
+        </userio>
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="14">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="118">
+        <userio event="click">
+            <pitch_slider deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </pitch_slider>
+        </userio>
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="22">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="114">
+        <userio event="click">
+            <upfader deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </upfader>
+        </userio>
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="7">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="115">
+        <userio event="click">
+            <upfader deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </upfader>
+        </userio>
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="10">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="116">
+        <userio event="click">
+            <crossfader deck_set="Default" deck_id="0" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </crossfader>
+        </userio>
+    </control>
+</midi>

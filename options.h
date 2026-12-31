@@ -4,7 +4,7 @@
 #include <string.h>
 #define MAX_DEV 1024
 #define HW_ID L"v15e4p004b"
-#define NAME L"Mixtrack Mitte"
+#define NAME L"Mixtrack Fader Fix"
 typedef struct {
     wchar_t enabled[MAX_DEV], disabled[MAX_DEV], name[256];
     unsigned kind, dirty;

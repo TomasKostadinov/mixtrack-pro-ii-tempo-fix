@@ -8,4 +8,13 @@
             </pitch_slider>
         </userio>
     </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="14">
+    </control>
+    <control channel="1" event_type="Control Change" data_type="Absolute 7" control="118">
+        <userio event="click">
+            <pitch_slider deck_set="Default" deck_id="1" slot_id="0">
+                <translation action_on="any" behaviour="explicit"/>
+            </pitch_slider>
+        </userio>
+    </control>
 </midi>

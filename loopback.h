@@ -37,11 +37,11 @@ static const GUID clsLoop = {
     0x942bf02d, 0x93c0, 0x4ea8, {0xb0, 0x3e, 0xd5, 0x11, 0x56, 0xca, 0x75, 0xe1}};
 static const WCHAR loopRequest[] =
     L"{\"endpointTransportPluginSettings\":{\"{942BF02D-93C0-4EA8-B03E-D51156CA75E1}\":{"
-    L"\"create\":{\"{4BD6E280-B637-4FBC-B434-7AF280A62DE7}\":{"
-    L"\"endpointA\":{\"name\":\"Tempo Send\",\"description\":\"Mixtrack Mitte "
-    L"A\",\"uniqueIdentifier\":\"MT2PITCH4BD6E280\"},"
-    L"\"endpointB\":{\"name\":\"Tempo Links\",\"description\":\"Mixtrack Mitte "
-    L"B\",\"uniqueIdentifier\":\"MT2PITCH4BD6E280\"}"
+    L"\"create\":{\"{BACEFECC-BF88-428D-8B96-BA5639214F54}\":{"
+    L"\"endpointA\":{\"name\":\"Fader Send\",\"description\":\"Mixtrack Fader Fix "
+    L"A\",\"uniqueIdentifier\":\"MT2FADERBACEFECC\"},"
+    L"\"endpointB\":{\"name\":\"Fader Return\",\"description\":\"Mixtrack Fader Fix "
+    L"B\",\"uniqueIdentifier\":\"MT2FADERBACEFECC\"}"
     L"}}}}}";
 static DWORD WINAPI provisionLoop(void *unused) {
     (void)unused;

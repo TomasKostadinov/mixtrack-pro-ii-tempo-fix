@@ -1,7 +1,11 @@
 #ifndef MT_SETTINGS
 #define MT_SETTINGS
 #include "options.h"
-#define BACKUP L"Software\\MixtrackMitte\\SeratoBackup"
+#define APP_SETTINGS L"Software\\MixtrackFaderFix"
+#define BACKUP APP_SETTINGS L"\\SeratoBackup"
+// Recognize an existing installation without renaming or deleting its preset.
+#define LEGACY_SETTINGS L"Software\\MixtrackMitte"
+#define LEGACY_NAME L"Mixtrack Mitte"
 #define ROOTKEY L"Software\\Serato"
 #define KEYLEN 512
 static int readValue(HKEY k, const WCHAR *n, DWORD what, void *buf, DWORD maxBytes) {
@@ -102,14 +106,19 @@ static int configure(int restore, int mayWrite) {
     int ok = 0;
     if (!readOptions(k, &before))
         goto done;
+    int legacy = !wcscmp(before.name, LEGACY_NAME);
+    LPCWSTR backupKey = legacy ? LEGACY_SETTINGS L"\\SeratoBackup" : BACKUP;
     if (restore) {
         HKEY b;
         WCHAR original[KEYLEN];
-        if (!mayWrite || RegOpenKeyExW(HKEY_CURRENT_USER, BACKUP, 0, KEY_READ, &b))
+        if (!mayWrite || RegOpenKeyExW(HKEY_CURRENT_USER, backupKey, 0, KEY_READ, &b))
             goto done;
-        int valid =
-            readOptions(b, &after) && readValue(b, L"Path", REG_SZ, original, sizeof original) &&
-            !wcscmp(path, original) && plan(&after, &check) == APPLY && same(&before, &check);
+        int valid = readOptions(b, &after) &&
+                    readValue(b, L"Path", REG_SZ, original, sizeof original) &&
+                    !wcscmp(path, original) && plan(&after, &check) == APPLY;
+        if (valid && legacy)
+            memcpy(check.name, LEGACY_NAME, sizeof LEGACY_NAME);
+        valid = valid && same(&before, &check);
         RegCloseKey(b);
         if (!valid)
             goto done;
@@ -129,7 +138,7 @@ static int configure(int restore, int mayWrite) {
         goto done;
     }
     if (restore)
-        RegDeleteKeyW(HKEY_CURRENT_USER, BACKUP);
+        RegDeleteKeyW(HKEY_CURRENT_USER, backupKey);
     ok = 1;
 done:
     RegCloseKey(k);
